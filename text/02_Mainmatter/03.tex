@@ -1,109 +1,93 @@
+\chapter{Data Description}
+\label{chap:three}
+
+
+\section{Data description}
+
+Data from year 1995 to the end of year 2023 are untilized in this paper.
+The main time series, evolution of inflation in the Czech republic, is provided by OECD.
+Seasonally unadjusted Consuper Price Index (CPI) is used for main results and varying forms of measuring basket of prices (HICP, core CPI) are utilized for robustness.
+This monthly data is transformed to logaritmic month-on-month growth rate.
+In this equation, $t$ stands for moths of the year.
+\begin{equation*}
+    \pi_t=log(CPI_{t}) - log(CPI_{t-1})
+\end{equation*}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Figures/pi.jpg}
+    \caption{$\pi_t$ over time}
+    \label{fig:inflation}
+\end{figure}
+Seasonally adjusted real Gross Domestic Product (GDP) is provided by Eurostat.
+Original dataset is recorded in 2010 Euro prices.
+To depict real output growth, Czech GDP is also aggregated to the difference of its logarithmic forms.
+As the data is quarterly, $r$ stands for year quarters.
+\begin{equation*}
+    g_r = log(GDP_r) - log(GDP_{r-1})
+\end{equation*}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Figures/g.jpg}
+    \caption{$g_r$ over time}
+    \label{fig:output growth}
+\end{figure}
+
+
+\section{Inflation Uncertainty}
+Inflation uncertainty, understood as "the unpredictability of future inflation" is defined in many different way, as mantioned in Literature Review chapter.
+To answer underlying hypothesis, inflation uncertainty is depicted as the dispersion of next periods inflation around its mean give all available information today, mathematically
+\begin{equation*}
+    h_t = Var(\pi_{t+1}|\Omega_t).
+\end{equation*}
+Because inflation shows persistance, serial correlation needs to be captured.
+To capture short-term persistence, an Autoregressive Process (AR) is set as the mean equation
+\begin{equation*}
+    \pi_t = \alpha_0 + \sum_{i=1}^{p}\delta_i\pi_{t-1} + \epsilon_t.
+\end{equation*}
+To test for unti-root of the time series the Augmented Dickey-Fuller (ADF) test was ran.
+Stationarity was tested via Kwiatkowski-Phillips-Schmidt-Shin (KPSS) test.
+\begin{table}[htbp]
+\centering
+\caption{Unit Root and Stationarity Tests}
+\label{tab:adf_kpss}
+\begin{tabular}{lrrrrr}
+\hline
+Test & Stat. & p-value & Lags & n & Crit. (1\% / 5\% / 10\%) \\
+\hline
+ADF  & -3.767 & 0.003 & 15 & 331 & -3.45 / -2.87 / -2.57 \\
+KPSS & 0.424  & 0.066 & 6 & 346 & 0.35 / 0.46 / 0.74 \\
+\hline
+\multicolumn{6}{l}{\footnotesize ADF $H_0$: unit root (non-stationary). KPSS $H_0$: stationarity.}\\
+%\multicolumn{6}{l}{\footnotesize Reject $H_0$ at 1\% / 5\% / 10\% based on critical values shown.}\\
+\label{tab:adf kpss}
+\end{tabular}
+\end{table} \\
+As per Table \ref{tab:adf_kpss} showing all test results, at 5\% significance level, there is enough evidence to reject the null hypothesis of a unit root.
+Also, at 5\% significance level, there is not enough evidence to reject the null hypothesis of stationarity.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Figures/acf.jpg}
+    \caption{ACF of $\pi_t$ over 40 lags}
+    \label{fig:acf}
+\end{figure} \\
+Blue band represents the 95\% confidence interval.
+There is short term persistence (lags 1 and 2) and then seasonal correlation evety 6 months, since the time series is Seasonally unadjusted.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Figures/pacf.jpg}
+    \caption{PACF of $\pi_t$ over 40 lags}
+    \label{fig:pacf}
+\end{figure} \\
+Majority of the direct dependence is captured by the first lag, rest of the PACF test is showing mild seasonality.
+
+\section{Empirical Strategy}
+Short-run is defined as "a period over which economic variables adjust only partially to shocks, typically spanning a few months to a few quarters. 
+In this context, it captures temporary fluctuations in macroeconomic activity, before long-run structural factors or equilibrium relationships dominate.".
+
+
 \chapter{Title of Chapter Three}
 \label{chap:three}
 
-\section{Citations}
-\label{sec:citace}
-
-Text text text text text text text text text text text text text text text. Text text text text text text text text text text. Text text text text text text text text text text text text text text text. Text text  \citet{Haufler2006}.
-
-Text text text text text text text text text text text text text text text. Text text text text text text text \cite[see, \latinfont{inter alia},][pg.~10]{Haaparanta1996}. 
-
-\section{Acronyms}
-
-Text text text text text text text text text text text text text text text. Text text text text text text text text text text. Text text text text text text. Politicians usualy like inward \ac{FDI} and an \ac{MNC} appreciates \ac{FDI} subsidies. Are \acp{MNC} greedy?
-
-\section{Figures}
-
-To achieve compatibility with PDF/A 2u, your file must not include links to external fonts, audio, video, or scripts. On the other hand, your file must declare each color environment you use, it must include all the pictures/figures either in jpeg or PDF/A 2u format, used fonts compliant under Unicode (your file cannot use any external fonts), and it must include meta-data in XMP format.
-
-
-Most troubleshooting comes from the conversion of figures to compliant formats. You can convert from simple PDF using Adobe Acrobat:
-\begin{itemize}
-	\item Select File >> Save as Other >> Archivable PDF (PDF/A)
-				\begin{figure}[!h]
-					\centering
-						\includegraphics[width=0.6\textwidth]{Figures/conversion1.pdf}
-					\label{fig:conversion1}
-				\end{figure}
-	\item Save as PDF/A-2u:
-			\begin{figure}[!h]
-				\centering
-					\includegraphics[width=0.6\textwidth]{Figures/conversion2.pdf}
-				\label{fig:conversion2}
-			\end{figure}
-\end{itemize}	
-
-
-But most of the vector graphics gets distorted to lower quality in Adobe (like pictures in pdfs generated from Stata, unless jpeg is sufficient for you). You can also use GhostScript, the conversion tool is provided by courtesy of the Faculty of Mathematics and Physics at
-
-\vspace{0.5cm}
-\textbf{\href{https://kam.mff.cuni.cz/pdfix/}{https://kam.mff.cuni.cz/pdfix/}}
-\vspace{0.5cm}
-
-Text text text text text text.\footnote{Text text text text text text text text text text text text text text text. Text text text text text text text text text text. Text text text text text text.} Font of Latin phrases should be consistent: Furthermore, there is no \latinfont{ex post} price effect, all things being equal (\latinfont{ceteris paribus}). This is \latinfont{per se} truth.
-
-\begin{figure}[!htbp]
-\begin{center}
-\caption{Market equilibrium}
-\label{fig:supply}
-\includegraphics[width=60mm]{Figures/supplydemand}
-\end{center}\vspace{-0.5cm}
-\begin{source}\cite{Haufler2006}.\end{source}
-\end{figure}
-
-Look at the \autoref{fig:supply}. Text text text text text text text text text text. Text text text text text text. Text text text text text text text text text text. Text text text text text text text text text text.
-
-
-
-\section{Tables}
-
-If you use Stata, you might want to check the \texttt{sutex}, \texttt{outtable}, \texttt{outtex}, and \texttt{estout} tools, which help you with exporting Stata tables to \LaTeX{}.
-
-\begin{table}[!htbp]
-\begin{center}
-	\caption[Calibration table]{Model's predictions}\label{tab:values}
-\begin{tabular}{lrrrrrrrrrr}
-\toprule
-\textit{Case} &        $Y_1$ &        $Y_2$ &  $\tau_1$ &  $\tau_2$ &          $a$ &          $n$\\
-\midrule
-CR---Slovakia &       10.9 &         10 &       0.24 &       0.19 &          1,000 &       2.16\\
-
-CR---Poland &       13.3 &         12 &       0.24 &       0.19 &          1,000 &       0.38\\
-
-CR---Hungary &       10.4 &          8 &       0.24 &       0.16 &          1,000 &        1.10\\
-\bottomrule
-\end{tabular}  
-\end{center}
-\begin{source} If the source is author himself (like a calculation output), this line is redundant.\end{source}
-\end{table}
-
-Text text text text text text text text text text text text text text text. Text text text text text text text text text text. Text text text text text text. Text text text text text text text text text text. Text text text text text text text text text text.
-
-\section{Boxes}
-
-Text text text text text text text text text text text text text text text. Text text text text text text text text text text. Text text text text text text. Text text text text text text text text text text. Text text text text text text text text text text. Let us make a box:
-
-\begin{figure}[!htbp]
-\begin{center}
-\caption{Boxy's example}\label{box:values}
-\begin{boxeditemize}
-	\item Welcome to Boxy paragraph. 
-We sincerely hope you will
-all enjoy the show.
-	\item
-Welcome to Boxy paragraph.
-We sincerely hope you will
-all enjoy the show.
-	\item 
-Welcome to Boxy paragraph.
-We sincerely hope you will
-all enjoy the show.
-\end{boxeditemize}
-\end{center}
-\begin{source}\cite{Haaparanta1996}\end{source}
-\end{figure}
-
-Text text text text text text text text text text text text text text text. Text text text text text text text text text text. Text text text text text text. Text text text text text text text text text text. Text text text text text text text text text text.
 
 \section{Theorems, Definitions, \ldots}
 
@@ -131,29 +115,6 @@ This is an example.
 This is a proof.
 \end{proof}
 
-\section{Equations}
-\label{rovnice}
-
-\subsection{Nonumbered Equations}
-
-Text text text text text text text text text text text text text text text. Text text text text text text text text text text. Text text text text text text. Text text text text text text text text text text. Text text text text text text text text text text.
-
-    \[ U = \underbrace{\int_0^{\infty} \frac{1}{1-\sigma}\left(C^{1-\sigma} -1 \right) e^{-\rho t} \ud t}_\text{meaning of life} \]
-
-\subsection{Numbered Equations}
-
-Text text text text text text text text text text text text text text text. Text text text text text text text text text text. Text text text text text text. Text text text text text text text text text text. Text text text text text text text text text text.
-\begin{equation}\label{eq:rovnice1}
-    U = \int_0^{\infty} \overbrace{ \frac{1}{1-\sigma}\left(C^{1-\sigma} -1 \right)}^\text{instantaneous utility} e^{-\rho t} \ud t
-\end{equation}
-
-\subsection{Matrix Equations}
-
-Text text text text text text text text text text text text text text text. Text text text text text text text text text text. Text text text text text text. Text text text text text text text text text text. Text text text text text text text text text text.
-
-\begin{equation}\label{eq:rovnice2}
-    \mat{A} = \mat{B} + \mat{C}
-\end{equation}
 
 \section{Cross-references}
 
@@ -183,17 +144,3 @@ You can input a source code like this:
     legend('\zeta = 0','\zeta = 0,2','\zeta = 0,4','\zeta = 0,6',');
 \end{matlab}
 Should you prefer a different font size, redefine file \texttt{Styles/Mystyle.sty}.
-
-
-
-\section{Paragraphs}
-
-Usually you should not use the first person singular (I) in your text, write we instead. As a general recommendation, use the first person sparsely, sometimes it can be replaced by a phrase like ``This work presents \ldots.''
-
-Text text text text text text text text text text text text text text text. Text text text text text text text text text text. Text text text text text text. Text text text text text text text text text text. Text text text text text text text text text text. Text text text text text text \citep{Haufler2006}. Let us make two paragraphs:
-
-\paragraph{Proin} Text text text text text text text text text text text text text text text. Text text text text text text text text text text. Text text text text text text. Text text text text text text text text text text. Text text text text text text text text text text.
-Text text text text text text text text text text text text text text text. Text text text text text text text text text text. Text text text text text text. And a subparagraph:
-\subparagraph{Velit} Text text text text text text text text text text text text text text text. Text text text text text text text text text text. Text text text text text text. Text text text text text text text text text text. Text text text text text text text text text text.
-
-
