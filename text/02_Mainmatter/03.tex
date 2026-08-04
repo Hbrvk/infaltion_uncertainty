@@ -1,16 +1,35 @@
 \chapter{Data Description}
 \label{chap:three}
 
+This paper analyses data from the first quarter of 1995 to the second quarter of 2026, which makes for 126 observations.
 
-\section{Data description}
 
-Data from year 1995 to the end of year 2023 are untilized in this paper.
-The main time series, evolution of inflation in the Czech republic, is provided by OECD.
-Seasonally unadjusted Consuper Price Index (CPI) is used for main results and varying forms of measuring basket of prices (HICP, core CPI) are utilized for robustness.
-This monthly data is transformed to logaritmic month-on-month growth rate.
+\section{Gross Domestic Product data of Czechia}
+
+This Time Series (TS) is compiled by Eurostat, but accessed via the Federal Reserve Economic Data database.
+It is a variable observed quarterly, denoted in prices of the value of Euro in 2010.
+The data is seasonally adjusted, which is desireable to prevent omitted variable bias and also inflation adjusted to avoid $spurious regression$.
+Without any transformation, the TS is trending.
+If left unattended, the assumption of stationarity would not be satisfied.
+The following transformation was thus applied on to this data
+$$
+g_r = 100 * (log(Y_r) - log(Y_{r-1})),
+$$
+where $Y_r$ is the GDP of Czechia upto time $r$ and $r$ is an index for the respectable quarter.
+Thus $g_r$ can be interpreted as the percentage GDP growth rate.
+
+% TODO: table
+
+
+
+\section{Customer Price Index of Czechia}
+Monthly seasonally unadjusted Consuper Price Index (CPI) of the Czech Republic, provided by \v{C}esk\'y statistick\'y \'u\v{r}ad, with base index of 2015 is transformed to be seasonally adjusted and an arithmetic mean is taken make the data quarterly.
+Data of remaining independent variblas, which is the exchange rate of EUR/CZK and PRIBOR, were also collected as monthly observations and aggregated to the quarterly form same as CPI was.
+Exchange rate data was colleced from investing.com and PRIBOR timeseries from kurzy.cz.
+This quarterly data is transformed to logaritmic month-on-month growth rate.
 In this equation, $t$ stands for moths of the year.
 \begin{equation*}
-    \pi_t=log(CPI_{t}) - log(CPI_{t-1})
+    \pi_t = 100 * (log(CPI_{t}) - log(CPI_{t-1}))
 \end{equation*}
 \begin{figure}[h!]
     \centering
@@ -18,129 +37,11 @@ In this equation, $t$ stands for moths of the year.
     \caption{$\pi_t$ over time}
     \label{fig:inflation}
 \end{figure}
-Seasonally adjusted real Gross Domestic Product (GDP) is provided by Eurostat.
-Original dataset is recorded in 2010 Euro prices.
-To depict real output growth, Czech GDP is also aggregated to the difference of its logarithmic forms.
-As the data is quarterly, $r$ stands for year quarters.
-\begin{equation*}
-    g_r = log(GDP_r) - log(GDP_{r-1})
-\end{equation*}
-\begin{figure}[h!]
-    \centering
-    \includegraphics[width=0.6\textwidth]{Figures/g.jpg}
-    \caption{$g_r$ over time}
-    \label{fig:output growth}
-\end{figure}
+
+\section{Aggregated Gross Domestic Product of Euro Area}
+
+\section{Exchange Rate of EUR/CZK}
+
+\section{PRIBOR Time Series}
 
 
-\section{Inflation Uncertainty}
-Inflation uncertainty, understood as "the unpredictability of future inflation" is defined in many different way, as mantioned in Literature Review chapter.
-To answer underlying hypothesis, inflation uncertainty is depicted as the dispersion of next periods inflation around its mean give all available information today, mathematically
-\begin{equation*}
-    h_t = Var(\pi_{t+1}|\Omega_t).
-\end{equation*}
-Because inflation shows persistance, serial correlation needs to be captured.
-To capture short-term persistence, an Autoregressive Process (AR) is set as the mean equation
-\begin{equation*}
-    \pi_t = \alpha_0 + \sum_{i=1}^{p}\delta_i\pi_{t-1} + \epsilon_t.
-\end{equation*}
-To test for unti-root of the time series the Augmented Dickey-Fuller (ADF) test was ran.
-Stationarity was tested via Kwiatkowski-Phillips-Schmidt-Shin (KPSS) test.
-\begin{table}[htbp]
-\centering
-\caption{Unit Root and Stationarity Tests}
-\label{tab:adf_kpss}
-\begin{tabular}{lrrrrr}
-\hline
-Test & Stat. & p-value & Lags & n & Crit. (1\% / 5\% / 10\%) \\
-\hline
-ADF  & -3.767 & 0.003 & 15 & 331 & -3.45 / -2.87 / -2.57 \\
-KPSS & 0.424  & 0.066 & 6 & 346 & 0.35 / 0.46 / 0.74 \\
-\hline
-\multicolumn{6}{l}{\footnotesize ADF $H_0$: unit root (non-stationary). KPSS $H_0$: stationarity.}\\
-%\multicolumn{6}{l}{\footnotesize Reject $H_0$ at 1\% / 5\% / 10\% based on critical values shown.}\\
-\label{tab:adf kpss}
-\end{tabular}
-\end{table} \\
-As per Table \ref{tab:adf_kpss} showing all test results, at 5\% significance level, there is enough evidence to reject the null hypothesis of a unit root.
-Also, at 5\% significance level, there is not enough evidence to reject the null hypothesis of stationarity.
-\begin{figure}[h!]
-    \centering
-    \includegraphics[width=0.6\textwidth]{Figures/acf.jpg}
-    \caption{ACF of $\pi_t$ over 40 lags}
-    \label{fig:acf}
-\end{figure} \\
-Blue band represents the 95\% confidence interval.
-There is short term persistence (lags 1 and 2) and then seasonal correlation evety 6 months, since the time series is Seasonally unadjusted.
-\begin{figure}[h!]
-    \centering
-    \includegraphics[width=0.6\textwidth]{Figures/pacf.jpg}
-    \caption{PACF of $\pi_t$ over 40 lags}
-    \label{fig:pacf}
-\end{figure} \\
-Majority of the direct dependence is captured by the first lag, rest of the PACF test is showing mild seasonality.
-
-\section{Empirical Strategy}
-Short-run is defined as "a period over which economic variables adjust only partially to shocks, typically spanning a few months to a few quarters. 
-In this context, it captures temporary fluctuations in macroeconomic activity, before long-run structural factors or equilibrium relationships dominate.".
-
-
-\chapter{Title of Chapter Three}
-\label{chap:three}
-
-
-\section{Theorems, Definitions, \ldots}
-
-\begin{defin}[My original definition]\label{de:definice1}
-This is a definition.
-\end{defin}
-
-\begin{ass}[My realistic assumption]\label{as:predpoklad1}
-This is an assumption.
-\end{ass}
-
-\begin{prop}[My clever proposition]\label{pr:veta1}
-This is a proposition.
-\end{prop}
-
-\begin{lemma}[My useful lemma]\label{le:lemma1}
-This is a lemma.
-\end{lemma}
-
-\begin{exam}\label{ex:priklad1}
-This is an example.
-\end{exam}
-
-\begin{proof}
-This is a proof.
-\end{proof}
-
-
-\section{Cross-references}
-
-\begin{itemize}
-    \item to literature~\citep[pg.~10]{Bjorvatn2006} 	
-            or~\citet[pg.~10]{Haufler2006},
-    \item to~\autoref{fig:supply},														%or use \autoref
-    \item see~\autoref{tab:values},
-    \item to~\autoref{rovnice},
-    \item to~\defref{de:definice1}, to~\proref{pr:veta1},
-            \exaref{ex:priklad1}, 
-    \item to equations like this: see~\eqref{eq:rovnice1}.
-\end{itemize}
-
-\section{Source codes}
-
-You can input a source code like this:
-\begin{matlab}{.9\linewidth}{dgreen}
-    omega = 1;
-    syms zeta;
-    jmn = [1 2*zeta*omega omega^2];
-    figure(1);
-        for zeta = 1E-5 : 0.2 : 1+1E-12
-            G = tf(omega^2,subs([1 2*zeta*omega omega^2]));
-            bode(G); hold on;
-        end
-    legend('\zeta = 0','\zeta = 0,2','\zeta = 0,4','\zeta = 0,6',');
-\end{matlab}
-Should you prefer a different font size, redefine file \texttt{Styles/Mystyle.sty}.

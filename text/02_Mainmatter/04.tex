@@ -1,4 +1,54 @@
-\chapter{Title of Chapter Four}
+\chapter{GARCH Model}
 \label{chap:four}
 
-\section{Title of Section One}
+
+\section{Inflation Uncertainty}
+Inflation uncertainty, understood as "the unpredictability of future inflation" is defined in many different way, as mantioned in Literature Review chapter.
+To answer underlying hypothesis, inflation uncertainty is depicted as the dispersion of next periods inflation around its mean give all available information today, mathematically
+\begin{equation*}
+    h_t = Var(\pi_{t+1}|\Omega_t).
+\end{equation*}
+Because inflation shows persistance, serial correlation needs to be captured.
+To capture short-term persistence, an Autoregressive Process (AR) is set as the mean equation
+\begin{equation*}
+    \pi_t = \alpha_0 + \sum_{i=1}^{p}\delta_i\pi_{t-1} + \epsilon_t.
+\end{equation*}
+To test for unti-root of the time series the Augmented Dickey-Fuller (ADF) test was ran.
+Stationarity was tested via Kwiatkowski-Phillips-Schmidt-Shin (KPSS) test.
+\begin{table}[htbp]
+\centering
+\caption{Unit Root and Stationarity Tests}
+\label{tab:adf_kpss}
+\begin{tabular}{lrrrrr}
+\hline
+Test & Stat. & p-value & Lags & n & Crit. (1\% / 5\% / 10\%) \\
+\hline
+ADF  & -3.767 & 0.003 & 15 & 331 & -3.45 / -2.87 / -2.57 \\
+KPSS & 0.424  & 0.066 & 6 & 346 & 0.35 / 0.46 / 0.74 \\
+\hline
+\multicolumn{6}{l}{\footnotesize ADF $H_0$: unit root (non-stationary). KPSS $H_0$: stationarity.}\\
+%\multicolumn{6}{l}{\footnotesize Reject $H_0$ at 1\% / 5\% / 10\% based on critical values shown.}\\
+\label{tab:adf kpss}
+\end{tabular}
+\end{table} \\
+As per Table \ref{tab:adf_kpss} showing all test results, at 5\% significance level, there is enough evidence to reject the null hypothesis of a unit root.
+Also, at 5\% significance level, there is not enough evidence to reject the null hypothesis of stationarity.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Figures/acf.jpg}
+    \caption{ACF of $\pi_t$ over 40 lags}
+    \label{fig:acf}
+\end{figure} \\
+Blue band represents the 95\% confidence interval.
+There is short term persistence (lags 1 and 2) and then seasonal correlation evety 6 months, since the time series is Seasonally unadjusted.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Figures/pacf.jpg}
+    \caption{PACF of $\pi_t$ over 40 lags}
+    \label{fig:pacf}
+\end{figure} \\
+Majority of the direct dependence is captured by the first lag, rest of the PACF test is showing mild seasonality.
+
+\section{Empirical Strategy}
+Short-run is defined as "a period over which economic variables adjust only partially to shocks, typically spanning a few months to a few quarters. 
+In this context, it captures temporary fluctuations in macroeconomic activity, before long-run structural factors or equilibrium relationships dominate.".
