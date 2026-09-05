@@ -1,47 +1,184 @@
 \chapter{Data Description}
 \label{chap:three}
 
-This paper analyses data from the first quarter of 1995 to the second quarter of 2026, which makes for 126 observations.
+This paper analyses data from the first quarter of 1995 to the first quarter of 2026, which makes for 125 observations.
+
 
 
 \section{Gross Domestic Product data of Czechia}
 
-This Time Series (TS) is compiled by Eurostat, but accessed via the Federal Reserve Economic Data database.
-It is a variable observed quarterly, denoted in prices of the value of Euro in 2010.
-The data is seasonally adjusted, which is desireable to prevent omitted variable bias and also inflation adjusted to avoid $spurious regression$.
-Without any transformation, the TS is trending.
-If left unattended, the assumption of stationarity would not be satisfied.
-The following transformation was thus applied on to this data
-$$
-g_r = 100 * (log(Y_r) - log(Y_{r-1})),
-$$
-where $Y_r$ is the GDP of Czechia upto time $r$ and $r$ is an index for the respectable quarter.
-Thus $g_r$ can be interpreted as the percentage GDP growth rate.
+\subsection{Data Sourcing and Properties}
+The dataset representing GDP is collected at a quarterly frequency from the FRED database, which originally sources the series from Eurostat.
+To ensure the robustness of the econometric analysis, the data relies on chained 2010 Euro prices.
+This inflation adjustment is a desired property for avoiding spurious regression results.
+Furthermore, the series is pre-processed with a seasonal adjustment, which is highly desirable to prevent omitted variable bias.
+An initial visual inspection of the raw GDP time series (before transformation), which can be seen in Figure \ref{fig:gdp}, reveals a persistent upward trend spanning from 1996 to the present.
+However, this general growth trajectory is interrupted by significant negative spikes.
+Most notably, there is a distinct contraction around 2008-2009 corresponding to the global financial crisis, and also a sharp drop in 2020.
 
-% TODO: table
-
-
-
-\section{Customer Price Index of Czechia}
-Monthly seasonally unadjusted Consuper Price Index (CPI) of the Czech Republic, provided by \v{C}esk\'y statistick\'y \'u\v{r}ad, with base index of 2015 is transformed to be seasonally adjusted and an arithmetic mean is taken make the data quarterly.
-Data of remaining independent variblas, which is the exchange rate of EUR/CZK and PRIBOR, were also collected as monthly observations and aggregated to the quarterly form same as CPI was.
-Exchange rate data was colleced from investing.com and PRIBOR timeseries from kurzy.cz.
-This quarterly data is transformed to logaritmic month-on-month growth rate.
-In this equation, $t$ stands for moths of the year.
-\begin{equation*}
-    \pi_t = 100 * (log(CPI_{t}) - log(CPI_{t-1}))
-\end{equation*}
-\begin{figure}[h!]
+\subsection{Data Transformation and Analysis}
+Because the original time series is heavily trending and non-stationary, it was transformed into a quarterly growth rate to stabilize the mean.
+The following logarithmic difference formula was applied:
+$$g_r = 100 \cdot (\log(Y_r) - \log(Y_{r-1})),$$
+where $Y_r$ is the GDP of Czechia up to time $r$ and $r$ is an index for the respective quarter.
+Thus $g_r$ can be interpreted as an approximation of the GDP relative growth rate from quarter $r-1$ to quarter $r$.
+Further looking at Figure \ref{fig:gdp}, Table \ref{tab:adf_gdp} and Table \ref{tab:gdp}, the line plot of the transformed GDP data demonstrates that the series now oscillates around a constant, slightly positive mean.
+The major macroeconomic shocks observed in the raw data are now visible as extreme negative deviations, especially the drop and immediate rebound surrounding the 2020 shock.
+The histogram of the transformed series displays a distribution centered between 0\% and 2\%.
+However, it features a left tail characterized by extreme negative outliers reaching approximately -4\% and -8\%.
+This indicates a leptokurtic and negatively skewed distribution.
+An ADF test was performed on the transformed series, and the null hypothesis of a unit root was rejected.
+This confirms the series is stationary, fulfilling a statistical property for valid future regression modeling.
+The ACF plot demonstrates no obvious patterns.
+All relevant lags fall within the shaded confidence interval band, indicating the absence of significant serial correlation.
+\input{Figures/summaty_stat_gdp.tex}
+\input{Figures/adf_results_gdp.tex}
+\begin{figure}[ht!]
     \centering
-    \includegraphics[width=0.6\textwidth]{Figures/pi.jpg}
-    \caption{$\pi_t$ over time}
-    \label{fig:inflation}
+    \includegraphics[width=1\textwidth]{Figures/plot_gdp.jpg}
+    \caption{GDP of Czechia Visuals}
+    \label{fig:gdp}
 \end{figure}
+
+
+
+\section{Consumer Price Index of Czechia}
+
+\subsection{Data Sourcing and Properties}
+The Czech CPI dataset is constructed using data sourced from the \v{C}S\'{U} and FRED, which acquires its series from the OECD.
+The original data was obtained as monthly observations, seasonally unadjusted, utilizing 2015 as the base index year.
+To align the dataset with quarterly models, a mean aggregation was applied to convert the monthly data to a quarterly frequency.
+Following this aggregation, a seasonal adjustment was performed on the quarterly series to omit variable bias.
+The plot of the pre-transformation CPI data displays a consistent upward trend from 1996 to the present, as seen in Figure \ref{fig:cpi}.
+The rate of increase steepens notably in the most recent years of the sample, particularly after year 2021.
+
+\subsection{Data Transformation and Analysis}
+To address the non-stationary, trending nature of the raw data, the series was initially transformed into a quarterly inflation rate using logarithmic differencing:
+$$\pi_r = 100 \cdot (\log(\text{CPI}_r) - \log(\text{CPI}_{r-1}))$$
+Variable $\pi_r$ can be interpreted as an approximation of the inflation rate from quarter $r-1$ to quarter $r$.
+Because this first transformation did not yield a stationary series, a second difference was applied:
+$$\Delta \pi_r = \pi_r - \pi_{r-1}$$
+This final variable represents the change in the inflation rate, which shifts the modeling focus to whether inflation is accelerating or decelerating over time.
+The line plot of the transformed series shows fluctuations around a constant mean near zero.
+The variance increases at specific intervals, particularly around 1998 and between 2022 and 2024. 
+Table \ref{tab:cpi} shows that the transformed series has a mean of -0.01 and a standard deviation of 2.41, with values ranging from a minimum of -6.72 to a maximum of 6.73. 
+The observations of the transformed series plotted in a histogram exhibit two main peaks, with frequencies clustering on either side of the zero mean. 
+An ADF test was conducted with results displayed in Table \ref{tab:adf_cpi}.
+The test statistic of -7.04 corresponds to a p-value of 0.0, which allows for the rejection of the null hypothesis.
+The series is therefore stationary, an essential property for future regression modeling.
+The ACF plot displays a clear, repeating pattern.
+The correlation coefficient alternates between positive and negative values, and several lags exceed the shaded confidence bands.
+This is addressed later in the text.
+\input{Figures/summaty_stat_cpi.tex}
+\input{Figures/adf_results_cpi.tex}
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=1\textwidth]{Figures/plot_cpi.jpg}
+    \caption{CPI of Czechia Visuals}
+    \label{fig:cpi}
+\end{figure}
+
+% TODO: what do two peaks and the pattern in the acf imply 
+
 
 \section{Aggregated Gross Domestic Product of Euro Area}
 
+\subsection{Data Sourcing and Properties}
+The aggregated GDP dataset for the EA20 is obtained at a quarterly frequency from FRED, which sources the underlying series from Eurostat.
+The series is measured in chained 2010 euros to adjust for price inflation and is seasonally adjusted to eliminate regular calendar variations.
+The level plot of the EA20 GDP series exhibits an upward trend across the sample period from 1996 to the present.
+This trajectory contains two distinct downward deviations.
+There is a contraction during the 2008-2009 financial crisis and a contraction in 2020 associated with pandemic economic disruptions.
+
+\subsection{Data Transformation and Analysis}
+Due to the non-stationarity of the raw series, the data was transformed into a quarterly growth rate using logarithmic differencing:
+$$\text{ea20}_r = 100 \cdot (\log(\text{EA20Y}_r) - \log(\text{EA20Y}_{r-1}))$$
+In this equation, $\text{EA20Y}_r$ is the cumulative GDP of EA20 countries and $ea20_r$ is an approximation of the relative growth rate from quarter $r-1$ to quarter $r$.
+The transformed series, shown in Figure \ref{fig:ea20}, fluctuates around a stable mean close to zero.
+The 2008-2009 contraction appears as a negative spike reaching approximately -3\%, while the 2020 period displays a sharp negative drop followed immediately by a sharp positive rebound.
+The series has a mean of 0.36 and a standard deviation of 1.59, as per Table \ref{tab:ea20}.
+The histogram of observations is unimodal and concentrated between 0\% and 1\%, but exhibits heavy tails due to the presence of outliers at -11.82\% and +10.92\%.
+The ADF test yields a test statistic of -13.43, p-value being 0.0 and no significant lags (Table \ref{tab:adf_ea20}), rejecting the null hypothesis of a unit root at the 1\% critical threshold.
+The transformed series is therefore stationary.
+The ACF plot displays no broad systematic pattern across higher-order lags, though the first lag is statistically significant and negative, crossing the 95\% confidence interval boundary.
+\input{Figures/summaty_stat_ea20.tex}
+\input{Figures/adf_results_ea20.tex}
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=1\textwidth]{Figures/plot_ea20.jpg}
+    \caption{GDP of EA20 Visuals}
+    \label{fig:ea20}
+\end{figure}
+
+% TODO: exogenous control variable for cz gdp outliers - in methodology
+
+
 \section{Exchange Rate of EUR/CZK}
+
+\subsection{Data Sourcing and Properties}
+The nominal EUR/CZK exchange rate series is retrieved from Investing.com at a monthly frequency.
+To ensure compatibility with the quarterly macroeconomic variables covered so far, the monthly spot rates were averaged within each quarter to construct a quarterly time series.
+
+\subsection{Data Transformation and Analysis}
+In its raw level form, the EUR/CZK exchange rate shows a downward trend, reflecting the long-term nominal appreciation of the Czech koruna against the euro from levels above 38 CZK/EUR in the late 1990s to approximately 24 CZK/EUR in the recent period.
+However, there are also temporary depreciations of the Czech koruna visible, notably around 1998-1999, during the 2008-2009 global financial shock, and following the Czech National Bank's exchange rate commitment regime between late 2013 and early 2017.
+Given the non-stationarity of the level series, the exchange rate was converted into quarterly percentage returns using logarithmic differencing:
+$$\text{fx}_r = 100 \cdot (\log(\text{EUR/CZK}_r) - \log(\text{EUR/CZK}_{r-1})),$$
+where $\text{EUR/CZK}_r$ is the exchange rate at quarter $r$ and $\text{fx}_r$ is an approximation of the relative growth rate of the time period.
+Under this convention, positive values represent a quarterly depreciation of the Czech koruna relative to the euro, whereas negative values reflect an appreciation.
+Figure \ref{fig:fx} visualizes the transformed return series, which fluctuates around a slightly negative baseline.
+Volatility clusters are visible during the market turbulence in 1997-1999 and the 2008-2009 financial crisis, the latter producing the largest positive depreciation spike in the sample.
+The mean return is -0.28\% with a standard deviation of 2.30\%, which is alongside other summary statistics reported in Table \ref{tab:fx}. 
+The interquartile range spans from -1.68\% at the 25th percentile to 0.66\% at the 75th percentile around a median of -0.35\%.
+The histogram shows a concentration of mass between -2\% and +1\%, alongside an asymmetric right tail caused by periods of sharp currency depreciation.
+The ADF test yields a test statistic of -9.96, p-value equals 0.0 with 0 lags, rejecting the null hypothesis of a unit root well beyond the 1\% critical value.
+The log-differenced exchange rate is thus integrated of order zero, $I(0)$.
+The sample ACF exhibits a barely noticeable fading sin-like trajectory with no significant lags.
+\input{Figures/summaty_stat_fx.tex}
+\input{Figures/adf_results_fx.tex}
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=1\textwidth]{Figures/plot_fx.jpg}
+    \caption{Exchange Rate of EUR/CZK Visuals}
+    \label{fig:fx}
+\end{figure}
+
+
 
 \section{PRIBOR Time Series}
 
+\subsection{Data Sourcing and Properties}
 
+The PRIBOR series is collected at a monthly frequency from Kurzy.cz.
+To establish frequency consistency with the quarterly macroeconomic variables in the system, the monthly observations were converted to quarterly averages.
+In levels, the raw PRIBOR series demonstrates a structural shift.
+The early part of the sample is dominated by an extreme spike in 1997, where rates exceeded 25\% following monetary defense measures during the 1997 Czech currency crisis.
+This period was succeeded by a rapid decline into the late 1990s.
+From 2000 onward, the series stabilized within lower values, generally between 0.5\% and 5\%.
+
+\subsection{Data Transformation and Analysis}
+Because interest rates are expressed as percentages and can approach zero, logarithmic transformation is avoided.
+Instead, the non-stationary level series is transformed via standard first differencing:
+$$i_r = \text{PRIBOR}_r - \text{PRIBOR}_{r-1}$$
+Variable $\text{PRIBOR}_r$ is the PRIBOR rate at quarter $r$.
+And $i_r$ variable captures the quarter-on-quarter change in the nominal interest rate in percentage points.
+Applying the PELT change-point detection algorithm identifies a structural break at Q4 1999.
+A two-sample Kolmogorov-Smirnov test comparing the pre- and post-2000 distributions yields a test statistic of $0.4585$ with a $p$-value of $0.0010$.
+The null hypothesis of identical distributions is rejected, formally verifying a structural shift.
+This breakpoint aligns with the abandonment of the currency peg in 1997 and the formal adoption of inflation targeting in 1998.
+Across all 125 quarters, the differenced series has a mean of -0.06 percentage points and a standard deviation of 1.77.
+The histogram in Figure \ref{fig:pribor} exhibits high kurtosis, with the vast majority of observations clustered around zero, alongside isolated outlier bins driven by the pre-2000 volatility regime.
+Testing the post-break subsample with $n = 105$, from January 1st 2000 onward, yields an ADF test statistic of -4.97 (detailed results presented in Table \ref{tab:adf_pribor}).
+The null hypothesis of a unit root is rejected at the 1\% significance level, establishing stationarity.
+The pre-breakpoint sample contains too few observations to conduct independent unit root testing.
+The ACF results of the post-2000 series exhibit a cyclical, sinusoidal decay pattern with multiple statistically significant lags outside the 95\% confidence bands, notably positive persistence at lags 1-2 and negative persistence around lags 7-9, which will be dealt with in the following chapters.
+\input{Figures/summaty_stat_pribor.tex}
+\input{Figures/adf_results_pribor.tex}
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=1\textwidth]{Figures/plot_pribor.jpg}
+    \caption{PRIBOR Visuals}
+    \label{fig:pribor}
+\end{figure}
+
+% TODO: pattern in the ACF
